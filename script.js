@@ -1,26 +1,41 @@
-// Close mobile menu when clicking outside
-document.addEventListener('click', function(e) {
-    const nav = document.querySelector('nav');
-    const navToggle = document.getElementById('nav-toggle');
-    const navToggleLabel = document.querySelector('.nav-toggle-label');
-    
-    if (!nav.contains(e.target) && 
-        !navToggleLabel.contains(e.target) && 
-        !e.target.matches('.nav-toggle') && 
-        navToggle.checked) {
-        navToggle.checked = false;
-    }
-});
-
-// Close mobile menu when clicking a link
-document.querySelectorAll('nav a').forEach(link => {
-    link.addEventListener('click', () => {
-        const navToggle = document.getElementById('nav-toggle');
-        navToggle.checked = false;
+// Sole Shots — shared site script
+(function () {
+  // Mobile menu
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = document.body.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-});
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        document.body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
-// Prevent clicks inside the menu from closing it
-document.querySelector('nav').addEventListener('click', function(e) {
-    e.stopPropagation();
-});
+  // Footer year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+})();

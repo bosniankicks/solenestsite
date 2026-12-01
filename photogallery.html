@@ -1,77 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery - SoleShots</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth Gallery | Photos &amp; Videos from Sole Shots Events</title>
+  <meta name="description" content="Browse hundreds of real photos and videos from Sole Shots photo booth rentals at weddings, proms, galas, graduations, birthdays and corporate events.">
+  <link rel="canonical" href="https://soleshots.com/photogallery.html">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="galleryimages/headerphoto.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sole Shots Photo Booth">
+  <meta property="og:title" content="Photo Booth Gallery | Photos &amp; Videos from Sole Shots Events">
+  <meta property="og:description" content="Browse hundreds of real photos and videos from Sole Shots photo booth rentals at weddings, proms, galas, graduations, birthdays and corporate events.">
+  <meta property="og:url" content="https://soleshots.com/photogallery.html">
+  <meta property="og:image" content="https://soleshots.com/galleryimages/photoset111.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://soleshots.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Photos",
+      "item": "https://soleshots.com/photogallery.html"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-    <div class="background-image">
-        <img src="logo2.jpg" alt="background">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand logo-crop" aria-label="Sole Shots Photo Booth home">
+        <img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth logo" width="645" height="387">
+      </a>
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="photogallery.html" aria-current="page">Photos</a></li>
+          <li><a href="backdrop.html">Backdrops</a></li>
+          <li><a href="info.html">Packages &amp; FAQ</a></li>
+          <li><a href="book.html" class="nav-cta">Book Your Event</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <header class="header">
-        <a href="index.html" class="nav-brand">
-            <img src="galleryimages/headerphoto.png" alt="Sole Shots Logo" class="brand-logo">
-        </a>
-        <!-- Move the checkbox here -->
-        <input type="checkbox" id="nav-toggle" class="nav-toggle">
-        <!-- Update the label's position -->
-        <label for="nav-toggle" class="nav-toggle-label">
-            <span></span>
-        </label>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li class="dropdown">
-                    <a href="photogallery.html" class="dropdown-toggle">Gallery</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="photogallery.html">Photo Gallery</a></li>
-                        <li><a href="backdrop.html">BackDrop Gallery</a></li>
-                    </ul>
-                </li>
-                <li><a href="book.html">Book Event</a></li>
-                <li><a href="info.html">More Info</a></li>
-            </ul>
-        </nav>
-    </header>
+  </header>
 
-    <main class="page-content">
-        <div class="gallery-section">
-            <h1 style="color: white;">Our Gallery</h1>
-            <div class="gallery-container">
-                <button class="gallery-nav prev" id="prevBtn">&lt;</button>
-                <div class="gallery-view">
-                    <img id="currentImage" src="/placeholder.svg" alt="Gallery Image">
-                </div>
-                <button class="gallery-nav next" id="nextBtn">&gt;</button>
-            </div>
-            <div class="image-counter">
-                Image <span id="currentIndex">1</span> of <span id="totalImages">0</span>
-            </div>
-            
-            <!-- Thumbnail Gallery -->
-            <div class="thumbnail-section">
-                <h2>All Images</h2>
-                <div class="thumbnail-grid" id="thumbnailGrid">
-                    <!-- Thumbnails will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </main>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Photos</nav>
+        <span class="eyebrow">Gallery</span>
+        <h1>Photo booth photos &amp; videos</h1>
+        <p class="lead">Real moments from real Sole Shots events: weddings, proms, galas, fundraisers, birthdays and more. Tap any photo to view it full size.</p>
+      </div>
+    </section>
 
-    <!-- Fullscreen Image Modal -->
-    <div id="imageModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <div class="modal-content">
-            <img id="modalImage" class="modal-image">
-            <video id="modalVideo" class="modal-video" controls></video>
+    <section>
+      <div class="container">
+        <div class="gallery-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter gallery">
+            <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="photos" aria-pressed="false">Photos</button>
+            <button class="filter-btn" data-filter="videos" aria-pressed="false">Videos</button>
+          </div>
+          <span class="gallery-count" id="galleryCount" aria-live="polite"></span>
         </div>
+        <div class="gallery-grid" id="galleryGrid" data-gallery="photos"></div>
+        <div class="load-more-wrap"><button class="btn btn-ghost" id="loadMore">Load More</button></div>
+        <noscript><p>Turn on JavaScript to view the full gallery.</p></noscript>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Want photos like these at your event?</h2>
+          <p>Pick a package, choose a backdrop and we'll handle the rest.</p>
+          <div class="btn-row">
+            <a href="book.html" class="btn btn-dark">Check Your Date</a>
+            <a href="info.html" class="btn btn-outline-dark">See Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+    <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" aria-label="Previous">&#8249;</button>
+    <div class="lightbox-media"></div>
+    <button class="lb-btn lb-next" aria-label="Next">&#8250;</button>
+    <div class="lb-counter"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="logo-crop"><img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth" width="645" height="387" loading="lazy"></span>
+          <p>Interactive photo booth rentals for weddings, proms, graduations, birthdays, reunions, corporate parties and trade shows.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="about.html">About Sole Shots</a></li>
+            <li><a href="photogallery.html">Photo &amp; Video Gallery</a></li>
+            <li><a href="backdrop.html">Backdrop Collection</a></li>
+            <li><a href="info.html">Packages &amp; Pricing</a></li>
+            <li><a href="info.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Book</h3>
+          <ul>
+            <li><a href="book.html">Request a date</a></li>
+            <li>Packages from $299</li>
+            <li>Travel included within 30 miles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Sole Shots Photo Booth. All rights reserved.</span>
+        <a href="book.html">Book your event &rarr;</a>
+      </div>
     </div>
+  </footer>
 
-    <script src="script.js"></script>
-    <script src="gallery.js"></script>
+  <script src="script.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>

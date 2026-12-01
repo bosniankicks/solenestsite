@@ -1,56 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Events - SoleShots</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Photo Booth | Sole Shots Photo Booth Rentals</title>
+  <meta name="description" content="Request a date for your Sole Shots photo booth rental. Fill out our quick booking form for weddings, proms, graduations, birthdays and corporate events.">
+  <link rel="canonical" href="https://soleshots.com/book.html">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="galleryimages/headerphoto.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sole Shots Photo Booth">
+  <meta property="og:title" content="Book a Photo Booth | Sole Shots Photo Booth Rentals">
+  <meta property="og:description" content="Request a date for your Sole Shots photo booth rental. Fill out our quick booking form for weddings, proms, graduations, birthdays and corporate events.">
+  <meta property="og:url" content="https://soleshots.com/book.html">
+  <meta property="og:image" content="https://soleshots.com/galleryimages/photoset111.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://soleshots.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Book a Photo Booth",
+      "item": "https://soleshots.com/book.html"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-    <div class="background-image">
-        <img src="logo2.jpg" alt="background">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand logo-crop" aria-label="Sole Shots Photo Booth home">
+        <img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth logo" width="645" height="387">
+      </a>
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="photogallery.html">Photos</a></li>
+          <li><a href="backdrop.html">Backdrops</a></li>
+          <li><a href="info.html">Packages &amp; FAQ</a></li>
+          <li><a href="book.html" class="nav-cta" aria-current="page">Book Your Event</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <header class="header">
-        <a href="index.html" class="nav-brand">
-            <img src="galleryimages/headerphoto.png" alt="Sole Shots Logo" class="brand-logo">
-        </a>
-        <!-- Move the checkbox here -->
-        <input type="checkbox" id="nav-toggle" class="nav-toggle">
-        <!-- Update the label's position -->
-        <label for="nav-toggle" class="nav-toggle-label">
-            <span></span>
-        </label>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li class="dropdown">
-                    <a href="photogallery.html" class="dropdown-toggle">Gallery</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="photogallery.html">Photo Gallery</a></li>
-                        <li><a href="backdrop.html">BackDrop Gallery</a></li>
-                    </ul>
-                </li>
-                <li><a href="book.html">Book Event</a></li>
-                <li><a href="info.html">More Info</a></li>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Book</nav>
+        <span class="eyebrow">Book your event</span>
+        <h1>Let's check your date.</h1>
+        <p class="lead">Send us a quick booking request and we'll follow up with availability and next steps.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="booking-grid">
+          <div class="booking-panel reveal">
+            <h2>Booking request</h2>
+            <p class="lead">It only takes a couple of minutes. Have these details handy:</p>
+            <ul class="checklist">
+              <li>Event date and start time</li>
+              <li>Venue name and address</li>
+              <li>Type of event and estimated guest count</li>
+              <li>Package you're interested in</li>
+              <li>Backdrop or theme ideas (optional)</li>
             </ul>
-        </nav>
-    </header>
-
-    <main class="page-content">
-        <div class="content-section">
-            <h1>Book an Event</h1>
-            <div class="booking-form">
-                <div id="bookingForm" style="display: flex; justify-content: center;">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTZ9mJnsKgWMN1fnmC6kPzdESU3MhUHAJxlymg0ZiC470Kng/viewform?usp=header">
-                        <button type="button" class="cta-primary">Submit Booking Request</button>
-                    </a>
-                </div>
-            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTZ9mJnsKgWMN1fnmC6kPzdESU3MhUHAJxlymg0ZiC470Kng/viewform" class="btn btn-primary" target="_blank" rel="noopener">Open Booking Form</a>
+          </div>
+          <div class="reveal">
+            <span class="eyebrow">Quick reference</span>
+            <h2>Packages</h2>
+            <ul class="checklist">
+              <li><strong>Standard</strong>: 2 hours, $299</li>
+              <li><strong>Gold</strong>: 4 hours, $599</li>
+              <li><strong>Premium</strong>: 5+ hours with survey data, $699</li>
+            </ul>
+            <p style="color:var(--muted)">Travel within 30 miles is included. Cancellations require 48 hours' notice; the retainer is non-refundable but can be applied to a rescheduled event.</p>
+            <p><a href="info.html#faq">Read the FAQ &rarr;</a> &nbsp; <a href="backdrop.html">Browse backdrops &rarr;</a></p>
+          </div>
         </div>
-    </main>
 
-    <script src="script.js"></script>
+        <div class="form-embed reveal">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeTZ9mJnsKgWMN1fnmC6kPzdESU3MhUHAJxlymg0ZiC470Kng/viewform?embedded=true" title="Sole Shots booking request form" loading="lazy">Loading booking form…</iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="logo-crop"><img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth" width="645" height="387" loading="lazy"></span>
+          <p>Interactive photo booth rentals for weddings, proms, graduations, birthdays, reunions, corporate parties and trade shows.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="about.html">About Sole Shots</a></li>
+            <li><a href="photogallery.html">Photo &amp; Video Gallery</a></li>
+            <li><a href="backdrop.html">Backdrop Collection</a></li>
+            <li><a href="info.html">Packages &amp; Pricing</a></li>
+            <li><a href="info.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Book</h3>
+          <ul>
+            <li><a href="book.html">Request a date</a></li>
+            <li>Packages from $299</li>
+            <li>Travel included within 30 miles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Sole Shots Photo Booth. All rights reserved.</span>
+        <a href="book.html">Book your event &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

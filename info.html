@@ -1,109 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>More Info - SoleShots</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth Rental Packages &amp; Pricing | Sole Shots</title>
+  <meta name="description" content="Sole Shots photo booth rental packages: Standard 2 hours $299, Gold 4 hours $599, Premium 5+ hours $699. Overlays, lighting, props and online album included. See FAQs.">
+  <link rel="canonical" href="https://soleshots.com/info.html">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="galleryimages/headerphoto.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sole Shots Photo Booth">
+  <meta property="og:title" content="Photo Booth Rental Packages &amp; Pricing | Sole Shots">
+  <meta property="og:description" content="Sole Shots photo booth rental packages: Standard 2 hours $299, Gold 4 hours $599, Premium 5+ hours $699. Overlays, lighting, props and online album included. See FAQs.">
+  <meta property="og:url" content="https://soleshots.com/info.html">
+  <meta property="og:image" content="https://soleshots.com/galleryimages/photoset111.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://soleshots.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Packages & FAQ",
+      "item": "https://soleshots.com/info.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of events do you do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wedding receptions and engagement parties, school graduations, proms and after proms, birthday parties, reunions, corporate parties and trade shows. If you have something different in mind, ask us. We love building custom experiences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do guests receive their photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All images are delivered digitally by text, email or QR code, so guests can share right from the booth. Every package also includes an instant online album of the whole event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's included in every package?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every package includes custom overlays, booth screens, lighting, filters, prop packs and an instant online album. The Premium package adds guest survey data, which is great for corporate events and trade shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose a backdrop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Browse our backdrop collection of 47 options, from glam sequins and bokeh to themed, holiday and classic looks, and let us know your favorite when you book."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you travel for events?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! We travel to events within 30 miles of our location. Additional fees apply for distances of 30 miles or more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's your cancellation policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We require 48 hours' notice for cancellations. The retainer fee is non-refundable but can be applied to a rescheduled event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fill out our short booking request form with your date, venue and event details. We'll confirm availability and walk you through the next steps."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-    <div class="background-image">
-        <img src="logo2.jpg" alt="background">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand logo-crop" aria-label="Sole Shots Photo Booth home">
+        <img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth logo" width="645" height="387">
+      </a>
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="photogallery.html">Photos</a></li>
+          <li><a href="backdrop.html">Backdrops</a></li>
+          <li><a href="info.html" aria-current="page">Packages &amp; FAQ</a></li>
+          <li><a href="book.html" class="nav-cta">Book Your Event</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <header class="header">
-        <a href="index.html" class="nav-brand">
-            <img src="galleryimages/headerphoto.png" alt="Sole Shots Logo" class="brand-logo">
-        </a>
-        <!-- Move the checkbox here -->
-        <input type="checkbox" id="nav-toggle" class="nav-toggle">
-        <!-- Update the label's position -->
-        <label for="nav-toggle" class="nav-toggle-label">
-            <span></span>
-        </label>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li class="dropdown">
-                    <a href="photogallery.html" class="dropdown-toggle">Gallery</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="photogallery.html">Photo Gallery</a></li>
-                        <li><a href="backdrop.html">BackDrop Gallery</a></li>
-                    </ul>
-                </li>
-                <li><a href="book.html">Book Event</a></li>
-                <li><a href="info.html">More Info</a></li>
-            </ul>
-        </nav>
-    </header>
+  </header>
 
-    <main class="page-content">
-        <div class="content-section">
-            <h1>Additional Information</h1>
-            <div class="info-content">
-                <section class="info-section">
-                    <h2>Pricing</h2>
-                    <div class="pricing-cards">
-                        <div class="price-card">
-                            <h3>Standard Package</h3>
-                            <p class="price">$299</p>
-                            <ul>
-                                <li>2 Hour Rental<br>Custom Overlays, Screens, Lighting, Filters, Prop Packs<br>Instant Online Album</li>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Packages &amp; FAQ</nav>
+        <span class="eyebrow">Packages &amp; pricing</span>
+        <h1>Photo booth packages</h1>
+        <p class="lead">All-inclusive photo booth rentals with everything your guests need for a great time. Pick the length that fits your event.</p>
+      </div>
+    </section>
 
-                               
-                               
-                                
-                            </ul>
-                        </div>
-                        <div class="price-card">
-                            <h3>Gold Package</h3>
-                            <p class="price">$599</p>
-                            <ul>
-                                <li>4 Hour Rental<br>Custom Overlays, Screens, Lighting, Filters, Prop Packs<br>Instant Online Album</li>
-                               
-                               
-                                
-                            </ul>
-                        </div>
-                        <div class="price-card">
-                            <h3>Premium Package</h3>
-                            <p class="price">$699</p>
-                            <ul>
-                                <li>5+ Hour Rental<br>Custom Overlays, Screens, Lighting, Filters, Prop Packs<br> Survey Data, Instant Online Album
-
-
-                                </li>
-                               
-                               
-                                
-                            </ul>
-                        </div>
-
-                    </div>
-                </section>
-                
-                <section class="info-section">
-                    <h2>FAQ</h2>
-                    <div class="faq-list">
-                        <div class="faq-item">
-                            <h3>How do I receive my images?</h3>
-                            <p>All images are received through text, email or QR code.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>What's your cancellation policy?</h3>
-                            <p>We require a 48-hour notice for cancellations. Retainer fee is non-refundable but can be applied to a rescheduled session.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>Do you travel for events?</h3>
-                            <p>Yes! We're available for travel within 30 miles of our location. Additional fees will apply for distances 30 miles or greater.</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
+    <section>
+      <div class="container">
+        <div class="pricing">
+          <div class="price-card reveal">
+            
+            <h3>Standard Package</h3>
+            <p class="hours">2 hour rental</p>
+            <p class="price">$299</p>
+            <ul><li>Custom photo overlays</li><li>Booth screens &amp; pro lighting</li><li>Filters &amp; prop packs</li><li>Instant online album</li></ul>
+            <a href="book.html" class="btn btn-ghost">Book Standard</a>
+          </div>
+          <div class="price-card featured reveal">
+            <span class="badge">Most popular</span>
+            <h3>Gold Package</h3>
+            <p class="hours">4 hour rental</p>
+            <p class="price">$599</p>
+            <ul><li>Custom photo overlays</li><li>Booth screens &amp; pro lighting</li><li>Filters &amp; prop packs</li><li>Instant online album</li></ul>
+            <a href="book.html" class="btn btn-primary">Book Gold</a>
+          </div>
+          <div class="price-card reveal">
+            
+            <h3>Premium Package</h3>
+            <p class="hours">5+ hour rental</p>
+            <p class="price">$699</p>
+            <ul><li>Custom photo overlays</li><li>Booth screens &amp; pro lighting</li><li>Filters &amp; prop packs</li><li>Guest survey data</li><li>Instant online album</li></ul>
+            <a href="book.html" class="btn btn-ghost">Book Premium</a>
+          </div>
         </div>
-    </main>
+        <p class="price-note">Every package includes custom overlays, screens, lighting, filters, prop packs and an instant online album.<br>Travel within 30 miles included; additional fees apply beyond 30 miles.</p>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section-alt" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>What types of events do you do?</summary><p>Wedding receptions and engagement parties, school graduations, proms and after proms, birthday parties, reunions, corporate parties and trade shows. If you have something different in mind, ask us. We love building custom experiences.</p></details>
+          <details><summary>How do guests receive their photos?</summary><p>All images are delivered digitally by text, email or QR code, so guests can share right from the booth. Every package also includes an instant online album of the whole event.</p></details>
+          <details><summary>What's included in every package?</summary><p>Every package includes custom overlays, booth screens, lighting, filters, prop packs and an instant online album. The Premium package adds guest survey data, which is great for corporate events and trade shows.</p></details>
+          <details><summary>Can I choose a backdrop?</summary><p>Yes. Browse our backdrop collection of 47 options, from glam sequins and bokeh to themed, holiday and classic looks, and let us know your favorite when you book.</p></details>
+          <details><summary>Do you travel for events?</summary><p>Yes! We travel to events within 30 miles of our location. Additional fees apply for distances of 30 miles or more.</p></details>
+          <details><summary>What's your cancellation policy?</summary><p>We require 48 hours' notice for cancellations. The retainer fee is non-refundable but can be applied to a rescheduled event.</p></details>
+          <details><summary>How do I book?</summary><p>Fill out our short booking request form with your date, venue and event details. We'll confirm availability and walk you through the next steps.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Ready to lock in your date?</h2>
+          <p>Popular dates fill up fast, especially during prom and wedding season. Send us your details today.</p>
+          <div class="btn-row">
+            <a href="book.html" class="btn btn-dark">Check Your Date</a>
+            <a href="info.html" class="btn btn-outline-dark">See Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="logo-crop"><img src="galleryimages/headerphoto.png" alt="Sole Shots Photo Booth" width="645" height="387" loading="lazy"></span>
+          <p>Interactive photo booth rentals for weddings, proms, graduations, birthdays, reunions, corporate parties and trade shows.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="about.html">About Sole Shots</a></li>
+            <li><a href="photogallery.html">Photo &amp; Video Gallery</a></li>
+            <li><a href="backdrop.html">Backdrop Collection</a></li>
+            <li><a href="info.html">Packages &amp; Pricing</a></li>
+            <li><a href="info.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Book</h3>
+          <ul>
+            <li><a href="book.html">Request a date</a></li>
+            <li>Packages from $299</li>
+            <li>Travel included within 30 miles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Sole Shots Photo Booth. All rights reserved.</span>
+        <a href="book.html">Book your event &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

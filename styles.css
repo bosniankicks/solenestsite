@@ -403,3 +403,12 @@ section { padding: 96px 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   * { transition: none !important; }
 }
+
+/* ---------- Phone + service area ---------- */
+.main-nav .nav-phone { color: var(--orange); white-space: nowrap; }
+.main-nav .nav-phone:hover { color: #ffb257; }
+@media (min-width: 901px) and (max-width: 1100px) { .main-nav .nav-phone { display: none; } }
+.footer-phone { font-weight: 700; font-size: 1.1rem; color: var(--orange) !important; }
+.area-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.area-list li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .95rem; }
+.booking-panel .btn-ghost { margin-top: 12px; }

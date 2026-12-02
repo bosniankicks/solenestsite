@@ -1,6 +1,21 @@
 // Sole Shots — gallery (Photo Gallery + Backdrop pages)
 // To add new media: drop the file in the folder and add its path to the list below.
 
+// Event albums. Files live in galleryimages/events/<slug>/<slug>-001.jpg ...
+// and galleryvideos/events/<slug>/<slug>-clip-01.mp4 ...
+// To add an event: upload its folders, then add one line here (newest first).
+var SOLE_EVENTS = [
+  {"slug": "dsm-flea-curate", "name": "DSM Flea: Curate", "date": "2026-11", "type": "market", "photos": 29, "videos": 20},
+  {"slug": "first-birthday-party-oct-2026", "name": "1st Birthday Party", "date": "2026-10", "type": "birthday", "photos": 147, "videos": 21},
+  {"slug": "wedding-reception-sep-2026", "name": "Wedding Reception", "date": "2026-09", "type": "wedding", "photos": 117, "videos": 19},
+  {"slug": "dsm-flea-val-air-aug-2026", "name": "DSM Flea at Val Air Ballroom", "date": "2026-08", "type": "market", "photos": 97, "videos": 13},
+  {"slug": "dsm-flea-val-air-jun-2026", "name": "DSM Flea at Val Air Ballroom", "date": "2026-06", "type": "market", "photos": 72, "videos": 27},
+  {"slug": "graduation-party-jun-2026", "name": "Graduation Party (Class of 2026)", "date": "2026-06", "type": "graduation", "photos": 88, "videos": 18},
+  {"slug": "dsm-flea-val-air-may-2026", "name": "DSM Flea at Val Air Ballroom", "date": "2026-05", "type": "market", "photos": 64, "videos": 9},
+  {"slug": "vintage-at-val-air", "name": "Vintage at Val Air (DSM Flea)", "date": "2026-02", "type": "market", "photos": 134, "videos": 5}
+];
+
+// Older event photos and videos (shown as "More Sole Shots events")
 var SOLE_PHOTOS = [
   "galleryimages/photoset1.jpeg",
   "galleryimages/photoset2.jpeg",
@@ -412,18 +427,39 @@ var SOLE_BACKDROPS = [
 
   var mode = grid.getAttribute('data-gallery'); // "photos" or "backdrops"
   var BATCH = mode === 'backdrops' ? 60 : 36;
-  var all = mode === 'backdrops'
-    ? SOLE_BACKDROPS.map(function (b) { return { src: b[0], name: b[1], cat: b[2], video: false }; })
-    : SOLE_PHOTOS.map(function (src) { return { src: src, video: /\.mp4$/i.test(src), cat: /\.mp4$/i.test(src) ? 'videos' : 'photos' }; });
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
+  function monthLabel(d) { var p = d.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
 
+  var all = [];
+  var events = [];
+  if (mode === 'backdrops') {
+    all = SOLE_BACKDROPS.map(function (b) { return { src: b[0], name: b[1], cat: b[2], video: false }; });
+  } else {
+    SOLE_EVENTS.forEach(function (e) {
+      var label = e.name + ' · ' + monthLabel(e.date);
+      events.push({ slug: e.slug, label: label, count: e.photos + e.videos });
+      var i;
+      for (i = 1; i <= e.photos; i++) all.push({ src: 'galleryimages/events/' + e.slug + '/' + e.slug + '-' + pad(i, 3) + '.jpg', video: false, cat: 'photos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
+      for (i = 1; i <= e.videos; i++) all.push({ src: 'galleryvideos/events/' + e.slug + '/' + e.slug + '-clip-' + pad(i, 2) + '.mp4', video: true, cat: 'videos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
+    });
+    events.push({ slug: 'more', label: 'More Sole Shots events', count: SOLE_PHOTOS.length });
+    SOLE_PHOTOS.forEach(function (src, i) {
+      var v = /\.mp4$/i.test(src);
+      all.push({ src: src, video: v, cat: v ? 'videos' : 'photos', event: 'more', eventName: 'a Sole Shots event', eventLabel: 'More Sole Shots events', n: i + 1 });
+    });
+  }
+
+  var state = { type: 'all', event: 'all' };
   var filtered = all.slice();
   var shown = 0;
   var countEl = document.getElementById('galleryCount');
   var moreBtn = document.getElementById('loadMore');
+  var eventSel = document.getElementById('eventFilter');
 
-  function altFor(item, i) {
-    if (item.name) return item.name + ' photo booth backdrop by Sole Shots';
-    return item.video ? 'Sole Shots photo booth video clip ' + (i + 1) : 'Guests posing at a Sole Shots photo booth event, photo ' + (i + 1);
+  function altFor(item) {
+    if (mode === 'backdrops') return item.name + ' photo booth backdrop by Sole Shots';
+    return (item.video ? 'Photo booth video clip from ' : 'Guests at the Sole Shots photo booth, ') + item.eventName + (item.video ? '' : ', photo ' + item.n);
   }
 
   // Lazy-load video previews only when they scroll into view
@@ -442,8 +478,7 @@ var SOLE_BACKDROPS = [
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'gallery-item';
-    btn.setAttribute('aria-label', 'Open ' + altFor(item, i));
-    btn.dataset.index = i;
+    btn.setAttribute('aria-label', 'Open ' + altFor(item));
     if (item.video) {
       var v = document.createElement('video');
       v.muted = true; v.playsInline = true; v.preload = 'none';
@@ -454,10 +489,16 @@ var SOLE_BACKDROPS = [
       var p = document.createElement('span'); p.className = 'play'; btn.appendChild(p);
     } else {
       var img = document.createElement('img');
-      img.src = item.src; img.alt = altFor(item, i);
+      img.src = item.src; img.alt = altFor(item);
       img.loading = 'lazy'; img.decoding = 'async';
-      img.width = 600; img.height = mode === 'backdrops' ? 600 : 800;
+      img.width = 600; img.height = 600;
       btn.appendChild(img);
+    }
+    if (mode !== 'backdrops' && state.event === 'all') {
+      var tag = document.createElement('span');
+      tag.className = 'event-tag';
+      tag.textContent = item.eventLabel;
+      btn.appendChild(tag);
     }
     btn.addEventListener('click', function () { openLB(i); });
     return btn;
@@ -473,16 +514,54 @@ var SOLE_BACKDROPS = [
     if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + filtered.length;
   }
 
-  function applyFilter(f) {
-    filtered = f === 'all' ? all.slice() : all.filter(function (x) { return x.cat === f; });
+  function apply() {
+    filtered = all.filter(function (x) {
+      if (mode === 'backdrops') return state.type === 'all' || x.cat === state.type;
+      return (state.type === 'all' || x.cat === state.type) && (state.event === 'all' || x.event === state.event);
+    });
     grid.innerHTML = ''; shown = 0; renderMore();
+    var t = document.getElementById('albumTitle');
+    if (t) {
+      var ev = events.filter(function (e) { return e.slug === state.event; })[0];
+      t.textContent = ev ? ev.label : 'All events';
+    }
   }
 
   document.querySelectorAll('.filter-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.filter-btn').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
-      applyFilter(b.getAttribute('data-filter'));
+      state.type = b.getAttribute('data-filter');
+      apply();
+    });
+  });
+
+  function setEvent(slug, scroll) {
+    if (slug !== 'all' && !events.some(function (e) { return e.slug === slug; })) slug = 'all';
+    state.event = slug;
+    if (eventSel) eventSel.value = slug;
+    document.querySelectorAll('.album-link').forEach(function (a) {
+      a.setAttribute('aria-current', a.getAttribute('data-event') === slug ? 'true' : 'false');
+    });
+    apply();
+    if (scroll) document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  if (eventSel && mode !== 'backdrops') {
+    eventSel.innerHTML = '<option value="all">All events (' + all.length + ')</option>' + events.map(function (e) {
+      return '<option value="' + e.slug + '">' + e.label.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' (' + e.count + ')</option>';
+    }).join('');
+    eventSel.addEventListener('change', function () {
+      setEvent(eventSel.value, false);
+      try { history.replaceState(null, '', eventSel.value === 'all' ? location.pathname : '#' + eventSel.value); } catch (e) {}
+    });
+  }
+  document.querySelectorAll('.album-link').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var slug = a.getAttribute('data-event');
+      setEvent(slug, true);
+      try { history.replaceState(null, '', '#' + slug); } catch (er) {}
     });
   });
   if (moreBtn) moreBtn.addEventListener('click', renderMore);
@@ -499,14 +578,15 @@ var SOLE_BACKDROPS = [
     media.innerHTML = '';
     if (item.video) {
       var v = document.createElement('video');
-      v.src = item.src; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.src = item.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.loop = true; v.muted = true;
       media.appendChild(v);
     } else {
       var img = document.createElement('img');
-      img.src = item.src; img.alt = altFor(item, cur);
+      img.src = item.src; img.alt = altFor(item);
       media.appendChild(img);
     }
-    counter.textContent = (item.name ? item.name + ' · ' : '') + (cur + 1) + ' / ' + filtered.length;
+    var label = mode === 'backdrops' ? item.name : item.eventLabel;
+    counter.textContent = (label ? label + ' · ' : '') + (cur + 1) + ' / ' + filtered.length;
   }
   function openLB(i) {
     lastFocus = document.activeElement;
@@ -537,5 +617,6 @@ var SOLE_BACKDROPS = [
     tx = null;
   });
 
-  renderMore();
+  var start = (location.hash || '').replace('#', '');
+  if (mode !== 'backdrops' && start) setEvent(start, false); else apply();
 })();

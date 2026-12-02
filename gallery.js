@@ -1,8 +1,8 @@
 // Sole Shots — gallery (Photo Gallery + Backdrop pages)
 // To add new media: drop the file in the folder and add its path to the list below.
 
-// Event albums. Files live in galleryimages/events/<slug>/<slug>-001.jpg ...
-// and galleryvideos/events/<slug>/<slug>-clip-01.mp4 ...
+// Event albums. Files live in galleryimages/<slug>-001.jpg ...
+// and galleryvideos/<slug>-clip-01.mp4 ...
 // To add an event: upload its folders, then add one line here (newest first).
 var SOLE_EVENTS = [
   {"slug": "dsm-flea-curate", "name": "DSM Flea: Curate", "date": "2026-11", "type": "market", "photos": 29, "videos": 20},
@@ -440,8 +440,8 @@ var SOLE_BACKDROPS = [
       var label = e.name + ' · ' + monthLabel(e.date);
       events.push({ slug: e.slug, label: label, count: e.photos + e.videos });
       var i;
-      for (i = 1; i <= e.photos; i++) all.push({ src: 'galleryimages/events/' + e.slug + '/' + e.slug + '-' + pad(i, 3) + '.jpg', video: false, cat: 'photos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
-      for (i = 1; i <= e.videos; i++) all.push({ src: 'galleryvideos/events/' + e.slug + '/' + e.slug + '-clip-' + pad(i, 2) + '.mp4', video: true, cat: 'videos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
+      for (i = 1; i <= e.photos; i++) all.push({ src: 'galleryimages/' + e.slug + '-' + pad(i, 3) + '.jpg', video: false, cat: 'photos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
+      for (i = 1; i <= e.videos; i++) all.push({ src: 'galleryvideos/' + e.slug + '-clip-' + pad(i, 2) + '.mp4', video: true, cat: 'videos', event: e.slug, eventName: e.name, eventLabel: label, n: i });
     });
     events.push({ slug: 'more', label: 'More Sole Shots events', count: SOLE_PHOTOS.length });
     SOLE_PHOTOS.forEach(function (src, i) {

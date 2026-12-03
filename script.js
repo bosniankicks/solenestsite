@@ -1,3 +1,4 @@
+(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-4BZEZ29GD4';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-4BZEZ29GD4');})(); // Google Analytics 4 (Motz Media)
 // Sole Shots — shared site script
 (function () {
   // Mobile menu
